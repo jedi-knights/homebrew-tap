@@ -5,21 +5,21 @@
 class Astromech < Formula
   desc "Linux-cron-compatible job scheduler for Go, usable as a library or a YAML-driven daemon."
   homepage "https://github.com/jedi-knights/astromech"
-  version "0.2.4"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/jedi-knights/astromech/releases/download/v0.2.4/astromech_0.2.4_darwin_amd64.tar.gz"
-      sha256 "aad245261b1e9263a953cdf17cec342189471025130e2ee84d10a222683bd4dc"
+      url "https://github.com/jedi-knights/astromech/releases/download/v0.3.0/astromech_0.3.0_darwin_amd64.tar.gz"
+      sha256 "bd10ad247345a0f27d0b1bb8a8fc4d49ab0585de5f883807db68680007222790"
 
       define_method(:install) do
         bin.install "astromech"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/jedi-knights/astromech/releases/download/v0.2.4/astromech_0.2.4_darwin_arm64.tar.gz"
-      sha256 "5837bdf04f3ee47430335b19563c28755f9be60d09039c6d214d0a0c8e730701"
+      url "https://github.com/jedi-knights/astromech/releases/download/v0.3.0/astromech_0.3.0_darwin_arm64.tar.gz"
+      sha256 "2b753f30fc8329d083a3e3009f357ac1333579792342dbe58581aeca2a88ba9b"
 
       define_method(:install) do
         bin.install "astromech"
@@ -29,15 +29,15 @@ class Astromech < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/jedi-knights/astromech/releases/download/v0.2.4/astromech_0.2.4_linux_amd64.tar.gz"
-      sha256 "f26bf16dfa952b05046dbf9fd10c08e699e23bc932ba91e7f078ffb66739f351"
+      url "https://github.com/jedi-knights/astromech/releases/download/v0.3.0/astromech_0.3.0_linux_amd64.tar.gz"
+      sha256 "1499dc6e67c9363c267d23a8368d884544cc85ea2c8e39b3a465399c345b8631"
       define_method(:install) do
         bin.install "astromech"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/jedi-knights/astromech/releases/download/v0.2.4/astromech_0.2.4_linux_arm64.tar.gz"
-      sha256 "00e028a214aae382f316dfca4db83d02b28a4bc2d50840301ac75d09bd3d339b"
+      url "https://github.com/jedi-knights/astromech/releases/download/v0.3.0/astromech_0.3.0_linux_arm64.tar.gz"
+      sha256 "084d336ae62ad7055e4bd72b496b1848355ec156ab94675ba43b5bfbcb9cf85c"
       define_method(:install) do
         bin.install "astromech"
       end
