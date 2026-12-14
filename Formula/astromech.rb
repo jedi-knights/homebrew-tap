@@ -5,21 +5,21 @@
 class Astromech < Formula
   desc "Linux-cron-compatible job scheduler for Go, usable as a library or a YAML-driven daemon."
   homepage "https://github.com/jedi-knights/astromech"
-  version "0.6.1"
+  version "0.6.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/jedi-knights/astromech/releases/download/v0.6.1/astromech_0.6.1_darwin_amd64.tar.gz"
-      sha256 "2685db67b51b4637a5a4e15380bd0499cac93b32e9aa466202b9775ba6575af5"
+      url "https://github.com/jedi-knights/astromech/releases/download/v0.6.2/astromech_0.6.2_darwin_amd64.tar.gz"
+      sha256 "5b407d2f29398561aeb0dfa5bbfef87172c0801ad6d0c0215f54097d842ac8e7"
 
       define_method(:install) do
         bin.install "astromech"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/jedi-knights/astromech/releases/download/v0.6.1/astromech_0.6.1_darwin_arm64.tar.gz"
-      sha256 "ab6789ffc0c47f957e4eaabfc5b6e3942e1be4e0cff965f2be4bb0c17c726a3d"
+      url "https://github.com/jedi-knights/astromech/releases/download/v0.6.2/astromech_0.6.2_darwin_arm64.tar.gz"
+      sha256 "11c7437ea7ddd48adc733e1f9223b6a317607359fc6bcdeeeaa2e1f5df32372c"
 
       define_method(:install) do
         bin.install "astromech"
@@ -29,23 +29,28 @@ class Astromech < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/jedi-knights/astromech/releases/download/v0.6.1/astromech_0.6.1_linux_amd64.tar.gz"
-      sha256 "c5a6475da9f001305565aff4b3e31c76107e49c7871c8db81a76a49e868ca2eb"
+      url "https://github.com/jedi-knights/astromech/releases/download/v0.6.2/astromech_0.6.2_linux_amd64.tar.gz"
+      sha256 "f91c84e4a816d6e2ec6ac3aed2f39af2272ced354e9a28d4ec3bdf35ccf3dd14"
       define_method(:install) do
         bin.install "astromech"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/jedi-knights/astromech/releases/download/v0.6.1/astromech_0.6.1_linux_arm64.tar.gz"
-      sha256 "841f11799884d8feac85ca63de1df2fc4a04cd9d0ac8c3b706772af0fa63089b"
+      url "https://github.com/jedi-knights/astromech/releases/download/v0.6.2/astromech_0.6.2_linux_arm64.tar.gz"
+      sha256 "dc7f9270645c5df6c1dae267c786bca57243626fd47339dec5f1c0e5ce642c44"
       define_method(:install) do
         bin.install "astromech"
       end
     end
   end
 
-  def post_install
-    (etc/"astromech").mkpath
+  def caveats
+    <<~EOS
+      astromech loads every *.yaml file in #{etc}/astromech. To run it as a
+      service, create that directory, add a config, and start it:
+        mkdir -p #{etc}/astromech
+        brew services start astromech
+    EOS
   end
 
   service do
